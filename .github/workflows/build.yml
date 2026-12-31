@@ -1,0 +1,13 @@
+name: Build SO
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y g++-multilib gcc-multilib make
+      - run: make
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AntiServerFullFix-so
+          path: AntiServerFullFix.so
